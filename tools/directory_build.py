@@ -395,46 +395,142 @@ def thumb(it):
     return THUMBS[it["thumb"]](it)
 
 
+# ---------- Gallery wall (Nov 29, 2026) ----------
+# Each look hangs in a black frame with a rough drawing of the site inside (SHOTS),
+# and a label under it: number, name, kind, tagline. Bodoni Moda masthead.
+# "img": "thumbs/<id>.webp" on an item replaces the drawing with a real screenshot.
+
+def ln(w, c="currentColor", h=.42, o=.55):
+    return f'<i class="ln" style="width:{w}%;background:{c};height:{h}em;opacity:{o}"></i>'
+
+
+def lns(n, c, ws=(92, 80, 96, 70, 88, 60)):
+    return "".join(ln(ws[i % len(ws)], c) for i in range(n))
+
+
+WCOL = ["#111", "#5b2a86", "#c8a24a", "#e8e2d6", "#2f6a4f", "#0aa5c9"]
+LABEL_BG = ["#e8d3a8", "#e7b9a3", "#d98a8a"]
+
+
+def s_worlds():
+    tiles = "".join(f'<div><b style="background:{c}"></b>{ln(70, "#eee", .35)}</div>' for c in WCOL)
+    return f'<div class="s-hd" style="font-family:var(--didone);font-style:italic">Aesthetic Worlds</div><div class="s-g3">{tiles}</div>'
+
+
+def s_lookbook():
+    t = "".join(f'<div><b style="background:{["#cfcfcf", "#9a9a9a", "#e3e3e3", "#7a7a7a"][i % 4]};aspect-ratio:3/4"></b>{ln(80, "#111", .3)}</div>' for i in range(8))
+    return f'<div class="s-hd caps">Lookbook Index</div><div class="s-g4">{t}</div>'
+
+
+def s_understand():
+    c = "#1c2a6b"
+    rows = "".join(f'<div class="s-row">{ln(58, c, .5, .8)}<i class="pill" style="background:{p};width:{w}%"></i></div>'
+                   for p, w in [("#2f8f5b", 30), ("#d29a1c", 34), ("#9aa0a6", 26), ("#2f8f5b", 30)])
+    return f'<div class="s-sb"><div class="s-side">{lns(9, c, (80, 60, 72, 50))}</div><div class="s-main"><div class="s-box">{lns(3, c)}</div>{rows}</div></div>'
+
+
+def s_norms():
+    meter = '<div class="meter">' + "".join(f'<i style="background:hsl({120 - k * 14} 60% 50%)"></i>' for k in range(9)) + '</div>'
+    ent = f'<div class="s-ent">{ln(40, "#111", .5, .9)}{lns(2, "#111", (95, 75))}{meter}</div>'
+    return f'<div class="s-hd" style="font-family:var(--didone)">Norm Dictionary</div><div class="s-c2"><div>{ent * 3}</div><div>{ent * 3}</div></div>'
+
+
+def s_metaphors():
+    c = "#3a2a1e"
+    card = f'<div class="s-card">{ln(80, c)}<span class="hl" style="background:#e3622f"></span>{ln(55, c)}</div>'
+    return f'<div class="s-sb"><div class="s-side">{lns(8, c, (70, 55, 80))}</div><div class="s-main s-g2">{card * 4}</div></div>'
+
+
+def s_studies():
+    col = f'<div>{ln(95, "#111", .7, .9)}{lns(6, "#111")}{ln(40, "#cf1f1f", .45, .9)}</div>'
+    return f'<div class="s-mast" style="color:#cf1f1f">DID YOU KNOW?</div><div class="s-rule"></div><div class="s-c3">{col * 3}</div>'
+
+
+def s_papers():
+    toc = "".join(f'<span>{i}{ln(55, "#222", .32)}</span>' for i in range(1, 11))
+    return (f'<div class="s-sb"><div class="s-side mono">{toc}</div><div class="s-main" style="align-items:center">'
+            f'{ln(80, "#222", .6, .9)}{ln(50, "#222", .4)}<div class="s-abs">{lns(4, "#222")}</div>{lns(4, "#222")}</div></div>')
+
+
+def s_gen(fg, bg, chip, btn):
+    t = f'<span class="tag" style="background:{fg};color:{bg}">{chip}</span>' if chip else ""
+    return f'<div class="s-ctr">{t}{ln(84, fg, .8, .9)}{ln(64, fg, .8, .9)}<span class="btn" style="background:{fg};color:{bg}">{btn}</span></div>'
+
+
+def s_arg():
+    c = "#6a1e2a"
+    trio = lambda n: '<div class="s-g3b">' + "".join(f'<div style="background:{b}">{lns(n, c)}</div>' for b in LABEL_BG) + '</div>'
+    return (f'<div class="s-sb"><div class="s-side">{lns(10, c, (75, 50, 65))}</div><div class="s-main">'
+            f'{ln(85, c, .6, .9)}{trio(4)}{ln(85, c, .6, .9)}{trio(3)}</div></div>')
+
+
+def s_facts():
+    rows = '<div class="s-tn"></div>'.join(f'<div class="s-lr"><b>{k}</b>{lns(2, "#000", (90, 70))}</div>' for k in ["You’ve heard", "Fact", "⚠"])
+    return f'<div class="s-label"><div class="s-lh">Facts</div><div class="s-th"></div>{rows}</div>'
+
+
+def s_paper():
+    apps = "".join(f"<span>{a}</span>" for a in ["Phone", "Messages", "Camera", "Maps", "Notes", "Music"])
+    return f'<div class="s-phone"><div class="clk">12:04</div>{apps}</div>'
+
+
+def s_uplink():
+    return f'<div class="s-hud"><div class="mono">UPLINK // 08</div><div class="radar"></div>{lns(4, "#3cff7a", (60, 40, 70, 35))}</div>'
+
+
+def s_vesta():
+    return f'<div class="s-vesta"><i class="stripe"></i><div class="vt">VESTA 9</div>{lns(3, "#111", (50, 40, 45))}</div>'
+
+
+# id -> (page background, ink, drawing)
+SHOTS = {
+    "worlds": ("#0f0f10", "#eee", s_worlds), "lookbook": ("#fafafa", "#111", s_lookbook),
+    "understand": ("#f3f0e7", "#1c2a6b", s_understand), "norms": ("#fffdf6", "#111", s_norms),
+    "metaphors": ("#f7efe3", "#3a2a1e", s_metaphors), "studies": ("#f6f4ef", "#111", s_studies),
+    "papers": ("#fbfaf6", "#222", s_papers), "arg": ("#f6e7c9", "#6a1e2a", s_arg), "facts": ("#ffffff", "#000", s_facts),
+    "cope": ("#a5d8cb", "#0b3b33", lambda: s_gen("#0b3b33", "#a5d8cb", "", "another")),
+    "philrage": ("#ff4d8d", "#1a0010", lambda: s_gen("#1a0010", "#ff4d8d", "STOIC", "shuffle")),
+    "ragebait": ("#ff3b1f", "#fff", lambda: s_gen("#fff", "#ff3b1f", "DATING", "shuffle")),
+    "paper": ("#dcdcdc", "#111", s_paper), "uplink": ("#05140a", "#3cff7a", s_uplink), "vesta9": ("#f2f2f2", "#e0261d", s_vesta),
+}
+
+
+def slug(url):
+    u = re.sub(r"[?#].*$", "", re.sub(r"^https?://[^/]+/", "", url)).strip("/")
+    return (u.split("/")[1] if "/releases" in u else u.split("/")[-1]) or "jere.ing"
+
+
+def shot(it):
+    if it.get("img"):
+        return f'<div class="shot img"><img src="{e(it["img"])}" alt="" loading="lazy"></div>'
+    bg, fg, draw = SHOTS.get(it["id"], ("#e6e1d7", "#111", lambda: lns(6, "#111")))
+    return (f'<div class="shot" aria-hidden="true" style="--sb:{bg};--sf:{fg}">'
+            f'<div class="chrome"><i></i><i></i><i></i><span>{e(slug(it["url"] or ""))}</span></div><div class="vp">{draw()}</div></div>')
+
+
 def main():
     d = json.loads(DATA.read_text(encoding="utf-8"))
-    # "pin": true puts an item first, as a big card (in pin order); the rest: live first, newest first, Old last.
+    # "pin": true items first (big frames), then live, newest first; Old last.
     items = sorted(d["items"], key=lambda i: (not i.get("pin"), i["section"] in BOTTOM, not i["live"], [-ord(c) for c in i["made"]]))
     links = SITE["links"]
     top = "".join(f'<a href="{e("mailto:" + l["email"] if l.get("email") else l["href"])}">{e(l["label"].upper())}</a>' for l in links)
-    cards, rows, drawn, seen = [], [], [], set()
+    season = re.sub(r"^.*?—\s*", "", d["collection"])
+    rooms, cur = {"now": [], "old": []}, None
     for n, it in enumerate(items, 1):
-        no = f"{n:02d}"
-        badge = BADGE[it["kind"]] if it["live"] else "SOON"
+        kind = BADGE[it["kind"]] if it["live"] else "SOON"
         if it["live"] and it.get("count"):
-            badge += f' · {it["count"]}'
-        if it["section"] in BOTTOM and it["section"] not in seen:
-            seen.add(it["section"])
-            sep = f'<p class="sep" data-sep>{e(it["section"].upper())} — STILL ONLINE, NO LONGER WORKED ON</p>'
-            # Its own grid, so the dense packing above can't pull old cards up past the divider.
-            cards.append('</div>' + sep.replace('data-sep', 'data-sep="g"') + '<div class="grid">'); rows.append(sep)
+            kind += f' · {it["count"]}'
         tag = "a" if it["live"] and it["url"] else "div"
         href = f' href="{e(it["url"])}"' if tag == "a" else ' aria-disabled="true"'
-        th = thumb(it)
-        drawn.append(th)
-        data = (' data-pin="1"' if it.get("pin") else "") + f' data-s="{e(it["section"].lower())}" data-q="{e((it["name"] + " " + it["line"] + " " + it["section"] + " " + badge).lower())}"'
-        cards.append(f'<{tag} class="look{" hero" if it.get("pin") else ""}{"" if it["live"] else " soon"}{" old" if it["section"] in BOTTOM else ""}"{href} {data}>'
-                     f'<span class="th" aria-hidden="true">{th}</span>'
-                     f'<span class="cap"><span class="meta"><span>LOOK {no}</span><span>{badge}</span></span>'
-                     f'<span class="nm">{e(it["name"].upper())}</span><span class="ln">{e(it["line"])}</span></span></{tag}>')
-        rows.append(f'<{tag} class="row"{href} {data}><span class="no">{no}</span>'
-                    f'<span class="rn"><span class="rnm">{e(it["name"])}</span><span class="ln">{e(it["line"])}</span></span>'
-                    f'<span class="sec">{e(it["section"].upper())}</span><span class="bd">{badge}</span></{tag}>')
-    tabs = '<button type="button" aria-pressed="true" data-f="">ALL</button>' + "".join(
-        f'<button type="button" aria-pressed="false" data-f="{s.lower()}">{s.upper()}</button>'
-        for s in d["sections"] if any(i["section"] == s for i in items))
-    chars = "".join(sorted(set(html.unescape(re.sub(r"<[^>]+>", "", "".join(drawn))))))
-    from urllib.parse import quote
-    skin = f'https://fonts.googleapis.com/css2?{SKIN_FONTS}&text={quote(chars)}&display=swap'
-
+        cls = "work" + (" big" if it.get("pin") else "") + (" old" if it["section"] in BOTTOM else "") + ("" if it["live"] else " soon")
+        rooms["old" if it["section"] in BOTTOM else "now"].append(
+            f'<{tag} class="{cls}"{href}><div class="frame">{shot(it)}</div>'
+            f'<div class="plac"><span class="no">{n:02d}</span><span class="ti">{e(it["name"])}</span>'
+            f'<span class="kd">{e(kind)}</span><span class="ds">{e(it["line"])}</span></div></{tag}>')
+    old = (f'<p class="store">Archive · no longer updated</p><div class="room">{"".join(rooms["old"])}</div>' if rooms["old"] else "")
     page = TEMPLATE
-    for k, v in {"@@TOP@@": top, "@@ANNOUNCE@@": e(d["announce"]), "@@COLLECTION@@": e(d["collection"]),
-                 "@@COUNT@@": f"{len(items)} LOOKS", "@@TABS@@": tabs, "@@CARDS@@": "\n".join(cards),
-                 "@@ROWS@@": "\n".join(rows), "@@SKIN@@": e(skin)}.items():
+    for k, v in {"@@TOP@@": top, "@@SEASON@@": e(season), "@@COUNT@@": f"{len(items)} Looks",
+                 "@@NOW@@": "\n".join(rooms["now"]), "@@OLD@@": old}.items():
         page = page.replace(k, v)
     OUT.write_text(page, encoding="utf-8")
     print(f"Built sites/index.html with {len(items)} looks")
@@ -447,101 +543,96 @@ TEMPLATE = r'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta property="og:title" content="Things I’ve Made · jere.ing"><meta property="og:description" content="Sites for arguing and reading, generators, and an Android app.">
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="@@SKIN@@">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter:wght@200;300;400;500;600;900&family=Archivo+Black&family=JetBrains+Mono&display=swap">
 <style>
-:root{--bg:#f2f0eb;--ink:#111;--dim:#6b6862;--rule:#d6d2ca;--pad:32px;color-scheme:light}
+:root{--didone:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--cap:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--wall:#f4f2ee;--ink:#0f0f0f;--dim:#6b6760;color-scheme:light}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--wall);color:var(--ink);font:400 14px/1.4 var(--cap);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.caps,.ann,nav,.coll,.tabs button,#q,#view,.meta,.nm,.sec,.bd,.no,footer{font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
-.ann{background:var(--ink);color:var(--bg);text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
-nav{position:relative;z-index:4;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad)}
-nav .top{display:flex;gap:20px}
-a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
-header{padding:8px var(--pad) 0}
-h1{margin:0;font:400 clamp(64px,13.4vw,188px)/.86 "Instrument Serif",Georgia,serif;letter-spacing:-.025em}
-.coll{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--ink);padding-top:8px;margin-top:4px}
-.bar{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding:20px var(--pad) 8px}
-.tabs{display:flex;flex-wrap:wrap;gap:4px 24px}
-.tabs button{min-height:32px;color:var(--dim)}
-.tabs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
-.tools{display:flex;align-items:center;gap:24px}
-#q{color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);width:110px;padding:6px 0;outline:none;border-radius:0}
-#q::placeholder{color:var(--dim)}
-#view{min-height:32px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:0 2px;padding-top:8px}
-.look{display:flex;flex-direction:column;min-width:0;padding-bottom:28px}
-.look.hero{grid-column:span 2;grid-row:span 2}
-.th{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;container-type:inline-size;background:#e6e1d7}
-.th>*{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
-a.look:hover .th>*{transform:scale(1.035)}
-a.look:hover{text-decoration:none}a.look:hover .nm{text-decoration:underline;text-underline-offset:3px}
-.cap{display:flex;flex-direction:column;gap:3px;padding:10px 12px 0}
-.meta{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:10px}
-.nm{font-weight:600;font-size:11px;letter-spacing:.14em}
-.ln{font:italic 400 21px/1.12 "Instrument Serif",Georgia,serif;margin-top:2px}
-.hero .ln{font-size:40px}
-.soon .th::after{content:"SOON";position:absolute;top:12px;left:12px;background:var(--bg);font:600 10px Inter,sans-serif;letter-spacing:.14em;padding:5px 9px}
-.sep{margin:40px 0 0;padding:10px 12px 12px;border-top:1px solid var(--ink);font-size:10px;letter-spacing:.14em}
-.index .sep{margin:32px 0 0;border-top:0}
-.old .th>*{filter:grayscale(1)}a.old:hover .th>*{filter:none}
-.th>*{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
-.index{border-top:1px solid var(--ink);margin:8px var(--pad) 0}
-.row{display:grid;grid-template-columns:48px minmax(0,1fr) 140px 120px;gap:16px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule)}
-a.row:hover{background:#e9e6df;text-decoration:none}
-.no{color:var(--dim)}.rn{display:flex;flex-direction:column;gap:2px;min-width:0}
-.rnm{font:400 34px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
-.row .ln{font-size:17px;color:#4a4741}
-.sec{color:#4a4741}.bd{text-align:right}
-.none{padding:48px 16px;text-align:center;font:italic 24px "Instrument Serif",Georgia,serif}
-footer{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding:16px var(--pad);border-top:1px solid var(--ink);font-size:10px}
-[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){:root{--pad:16px}nav .top{display:none}h1{font-size:64px}.bar{padding-top:12px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.look{padding-bottom:20px}.look.hero{grid-row:auto}.ln{font-size:17px}.hero .ln{font-size:26px}
- .row{grid-template-columns:28px minmax(0,1fr) 72px}.sec{display:none}.rnm{font-size:24px}}
-@media (prefers-reduced-motion:reduce){.th>*{transition:none}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.page{padding:22px max(24px,env(safe-area-inset-right,0px)) 60px max(24px,env(safe-area-inset-left,0px));max-width:1480px;margin:0 auto}
+.strip{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 10px var(--cap);letter-spacing:.32em;text-transform:uppercase;border-block:1px solid var(--ink);padding-block:9px}
+.strip nav{display:flex;gap:22px;flex-wrap:wrap}
+.strip a:hover{text-decoration:underline;text-underline-offset:4px}
+.mast{text-align:center;padding-block:34px 10px}
+h1{font:400 clamp(46px,10.5vw,168px)/.86 var(--didone);font-optical-sizing:auto;letter-spacing:-.035em;margin:0;text-transform:uppercase}
+h1 i{font-style:italic;text-transform:none;letter-spacing:-.02em}
+.sub{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px;font:500 10px var(--cap);letter-spacing:.34em;text-transform:uppercase}
+.sub span{width:56px;height:1px;background:var(--ink)}
+.room{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:72px 44px;margin-top:56px}
+.work{display:flex;flex-direction:column;gap:18px;min-width:0}
+.work.big{grid-column:span 2}
+.frame{background:var(--ink);padding:10px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+a.work:hover .frame{transform:translateY(-6px)}
+a.work:hover .ti{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.plac{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline}
+.no{font:500 10px var(--cap);letter-spacing:.3em}
+.ti{font:italic 400 24px/1.1 var(--didone);font-optical-sizing:auto}
+.kd{font:500 9.5px var(--cap);letter-spacing:.26em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.ds{grid-column:2/-1;font:400 15px/1.45 var(--didone);color:#2b2b2b}
+.store{margin:84px 0 0;text-align:center;font:500 10px var(--cap);letter-spacing:.34em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:14px}
+.store+.room{margin-top:44px}
+.old .frame{background:#8d8a84}.old .shot{filter:grayscale(1);transition:filter .4s}a.old:hover .shot{filter:none}
+.soon .frame{opacity:.5}
+footer{margin-top:80px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:12px;font:500 10px var(--cap);letter-spacing:.32em;text-transform:uppercase}
+/* drawn screenshots */
+.shot{aspect-ratio:4/5;max-width:100%;background:var(--sb);color:var(--sf);display:flex;flex-direction:column;overflow:hidden;font:10px/1.2 var(--cap);outline:14px solid #fbfaf7;outline-offset:-14px;padding:14px}
+.big .shot{aspect-ratio:16/10;font-size:13px}
+.shot.img{padding:14px;background:#fbfaf7}.shot.img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shot .chrome{display:flex;align-items:center;gap:.4em;background:rgba(127,127,127,.18);padding:.5em .7em;flex:none}
+.shot .chrome i{width:.6em;height:.6em;border-radius:50%;background:currentColor;opacity:.35}
+.shot .chrome span{margin-left:.6em;font:.85em var(--mono);opacity:.6;white-space:nowrap;overflow:hidden}
+.shot .vp{flex:1;min-height:0;padding:1em;display:flex;flex-direction:column;gap:.7em;overflow:hidden}
+.shot .ln{display:block;border-radius:1px;flex:none}
+.shot .caps{text-transform:uppercase;letter-spacing:.2em;font-weight:600}
+.shot .mono{font-family:var(--mono)}
+.s-hd{font-size:1.5em;line-height:1}
+.s-g3,.s-g4,.s-g2{display:grid;gap:.6em}.s-g3{grid-template-columns:repeat(3,1fr)}.s-g4{grid-template-columns:repeat(4,1fr)}.s-g2{grid-template-columns:1fr 1fr}
+.s-g3>div,.s-g4>div{display:flex;flex-direction:column;gap:.35em}.s-g3 b{aspect-ratio:4/3;display:block}.s-g4 b{display:block}
+.s-sb{display:grid;grid-template-columns:28% 1fr;gap:.9em;flex:1;min-height:0}
+.s-side{display:flex;flex-direction:column;gap:.55em;border-right:1px solid currentColor;padding-right:.6em;opacity:.9}
+.s-side.mono span{display:flex;gap:.4em;align-items:center;font-size:.85em}
+.s-main{display:flex;flex-direction:column;gap:.55em;min-width:0}
+.s-box{border:1px solid currentColor;padding:.6em;display:flex;flex-direction:column;gap:.4em}
+.s-row{display:flex;justify-content:space-between;align-items:center;gap:.5em;border-bottom:1px solid rgba(127,127,127,.3);padding-bottom:.4em}
+.pill{display:block;height:.9em;border-radius:1em}
+.s-c2{display:grid;grid-template-columns:1fr 1fr;gap:1em}.s-c2>div{display:flex;flex-direction:column;gap:.9em}
+.s-ent{display:flex;flex-direction:column;gap:.35em}
+.meter{display:grid;grid-template-columns:repeat(9,1fr);gap:1px}.meter i{height:.45em}
+.s-card{background:rgba(255,255,255,.65);padding:.6em;display:flex;flex-direction:column;gap:.4em}
+.hl{display:block;height:.6em;width:45%}
+.s-mast{font:2.3em/1 "Archivo Black",Impact,sans-serif;letter-spacing:-.02em;text-align:center}
+.s-rule{border-top:3px double currentColor}
+.s-c3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}.s-c3>div{display:flex;flex-direction:column;gap:.4em;border-right:1px solid rgba(0,0,0,.2);padding-right:.5em}
+.s-abs{background:rgba(0,0,0,.06);padding:.6em;display:flex;flex-direction:column;gap:.4em;width:100%}
+.s-ctr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em}
+.s-ctr .btn,.s-ctr .tag{font:600 .9em var(--cap);padding:.45em 1em;border-radius:2em;text-transform:uppercase;letter-spacing:.1em}
+.s-ctr .tag{font-size:.75em}
+.s-g3b{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}.s-g3b>div{padding:.5em;display:flex;flex-direction:column;gap:.35em}
+.s-label{border:3px solid #000;padding:.6em;display:flex;flex-direction:column;gap:.5em}
+.s-lh{font:900 1.9em/1 var(--cap);letter-spacing:-.02em}
+.s-th{border-top:.6em solid #000}.s-tn{border-top:1px solid #000}
+.s-lr{display:grid;grid-template-columns:5.5em 1fr;gap:.2em .5em;align-items:center}.s-lr b{grid-row:span 2;font-size:.9em}
+.s-phone{align-self:center;height:100%;aspect-ratio:9/17;max-width:70%;border:3px solid #111;border-radius:1.6em;background:#f7f7f7;padding:1.6em 1.2em;display:flex;flex-direction:column;gap:.55em;font-size:1.05em}
+.s-phone .clk{font:300 2.4em/1 var(--cap);margin-bottom:.4em}
+.s-hud{flex:1;border:1px solid currentColor;padding:.8em;display:flex;flex-direction:column;gap:.6em;font-family:var(--mono)}
+.radar{width:45%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;align-self:center;background:radial-gradient(circle,transparent 30%,rgba(60,255,122,.15) 31%,transparent 33%,transparent 62%,rgba(60,255,122,.2) 63%,transparent 65%)}
+.s-vesta{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.6em;position:relative}
+.s-vesta .stripe{position:absolute;top:0;bottom:0;right:22%;width:14%;background:#e0261d;transform:skewX(-12deg)}
+.s-vesta .vt{font:200 2.6em/1 var(--cap);letter-spacing:.1em;color:#111;position:relative}
+@media (max-width:620px){.page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.work.big{grid-column:auto}.big .shot{font-size:10px}.room{gap:56px}.strip nav{display:none}}
+@media (prefers-reduced-motion:reduce){.frame,.shot{transition:none}}
 </style></head><body>
-<div class="ann">@@ANNOUNCE@@</div>
-<nav><a href="/">← JEREMIAS</a><span class="top">@@TOP@@</span></nav>
-<header><h1>Things I’ve Made</h1><div class="coll"><span>@@COLLECTION@@</span><span id="count">@@COUNT@@</span></div></header>
-<div class="bar"><div class="tabs" role="group" aria-label="Sections">@@TABS@@</div>
-<div class="tools"><input id="q" type="search" placeholder="SEARCH" aria-label="Search" autocomplete="off" spellcheck="false"><button type="button" id="view">VIEW: INDEX</button></div></div>
-<main>
-<div class="grid" id="grid">
-@@CARDS@@
+<div class="page">
+<div class="strip"><a href="/">← Jeremias</a><span>@@SEASON@@</span><nav>@@TOP@@</nav></div>
+<header class="mast"><h1>Things <i>I’ve</i> Made</h1><div class="sub"><span></span>@@COUNT@@<span></span></div></header>
+<main><div class="room">
+@@NOW@@
 </div>
-<div class="index" id="index" hidden>
-@@ROWS@@
-</div>
-<p class="none" id="none" hidden>Nothing in the collection matches.</p>
+@@OLD@@
 </main>
-<footer><span>JEREMIAS — THINGS I’VE MADE</span><span>MADE WITH CLAUDE</span></footer>
-<script>
-(function(){
-var f='',q='',view='grid',tabs=[].slice.call(document.querySelectorAll('.tabs button')),
-    looks=[].slice.call(document.querySelectorAll('.look')),rows=[].slice.call(document.querySelectorAll('.row')),
-    grids=[].slice.call(document.querySelectorAll('.grid')),index=document.getElementById('index'),vb=document.getElementById('view'),
-    seps=[].slice.call(document.querySelectorAll('[data-sep]')),none=document.getElementById('none'),count=document.getElementById('count'),input=document.getElementById('q');
-try{if(localStorage.getItem('dir-view')==='index')view='index'}catch(e){}
-function ok(el){return (!f||el.dataset.s===f)&&(!q||el.dataset.q.indexOf(q)>=0)}
-function draw(){var n=0;
- looks.forEach(function(el){var s=ok(el);el.hidden=!s;if(s)n++;el.classList.toggle('hero',s&&!f&&!q&&el.dataset.pin==='1')});
- rows.forEach(function(el){el.hidden=!ok(el)});
- seps.forEach(function(el){el.hidden=!!(f||q)||(el.dataset.sep==='g'&&view!=='grid')});
- grids.forEach(function(g){g.hidden=view!=='grid'});index.hidden=view!=='index';none.hidden=n>0;
- vb.textContent=view==='grid'?'VIEW: INDEX':'VIEW: GRID';count.textContent=n+(n===1?' LOOK':' LOOKS')}
-tabs.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t===b))});draw()})});
-input.addEventListener('input',function(){q=input.value.trim().toLowerCase();draw()});
-vb.addEventListener('click',function(){view=view==='grid'?'index':'grid';try{localStorage.setItem('dir-view',view)}catch(e){}draw()});
-document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus()}if(e.key==='Escape'&&document.activeElement===input){input.value='';q='';draw()}});
-draw();
-})();
-</script>
+<footer><span>Jeremias — Things I’ve Made</span><span>Made with Claude</span></footer>
+</div>
 </body></html>
 '''
 
