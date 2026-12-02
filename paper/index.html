@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper · a calm Android home screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Paper is a calm Android home screen. Plain type on bone paper, no icons. Swipe for your calendar, folders, search and what's next.">
+<meta property="og:title" content="Paper">
+<meta property="og:description" content="A calm Android home screen. Plain type on bone paper, no icons.">
+<meta property="og:image" content="https://jere.ing/paper/home.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ecebe6'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8H9' fill='none' stroke='%23161616' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap">
+<style>
+:root{--bg:#ecebe6;--ink:#161616;--soft:#55534d;--dim:#8a877f;--line:#d9d7cf;--card:#f6f5f1;--acc:#d9531e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.pad{padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:calc(22px + env(safe-area-inset-top,0px));font-size:14.5px;color:var(--soft)}
+.top a{text-decoration:none}.top a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:56px 72px}
+h1{font-weight:200;font-size:clamp(84px,13vw,168px);line-height:.9;letter-spacing:-.055em;margin:0 0 22px}
+.sub{font-size:clamp(22px,2.4vw,28px);line-height:1.3;letter-spacing:-.015em;margin:0 0 30px;max-width:19ch;font-weight:300}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dl{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:15px 22px;border-radius:12px}
+.dl:hover{background:#000}
+.dl svg{width:18px;height:18px}
+.gh{text-decoration:none;font-size:15.5px;color:var(--soft);padding:14px 10px;border-bottom:1px solid transparent}.gh:hover{color:var(--ink)}
+.meta{margin-top:16px;font-size:14px;color:var(--dim)}
+.phone{position:relative;aspect-ratio:780/1688;border-radius:44px;background:#121212;padding:9px;box-shadow:0 40px 60px -40px rgba(40,35,20,.45),0 0 0 1px rgba(0,0,0,.06)}
+.phone img{display:block;width:100%;height:100%;border-radius:36px;object-fit:cover;background:var(--card)}
+.phone::before{content:"";position:absolute;top:20px;left:50%;width:22%;height:16px;margin-left:-11%;background:#121212;border-radius:12px;z-index:1}
+.hero .phone{width:min(360px,100%);justify-self:center;transform:rotate(-2deg)}
+.band{padding-block:72px;border-top:1px solid var(--line)}
+h2{font-weight:300;font-size:clamp(34px,4.4vw,52px);letter-spacing:-.035em;line-height:1.05;margin:0 0 12px}
+.lede{color:var(--soft);font-size:18px;max-width:60ch;margin:0 0 40px}
+.swipes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;align-items:end}
+.sw{margin:0}
+.sw .phone{border-radius:30px;padding:6px}.sw .phone img{border-radius:25px}.sw .phone::before{top:13px;height:10px}
+.sw.home .phone{outline:2px solid var(--acc);outline-offset:6px}
+.sw figcaption{margin-top:16px;font-size:15px;line-height:1.35}
+.sw figcaption b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.sw figcaption span{color:var(--dim)}
+.arrow{display:inline-block;font-weight:500;color:var(--acc);margin-right:4px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.f{padding:22px 0;border-top:1px solid var(--line)}
+.f h3{margin:0 0 6px;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.f p{margin:0;color:var(--soft);font-size:16px}
+.f code{font:500 14.5px ui-monospace,Menlo,monospace;background:var(--card);padding:1px 6px;border-radius:5px;border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--line);font-size:16.5px}
+ol li::before{content:counter(s);font-weight:200;font-size:30px;line-height:1;color:var(--acc)}
+ol li b{font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;font-size:15.5px;color:var(--soft)}
+.note b{color:var(--ink);font-weight:600}
+.note p{margin:0 0 10px}.note p:last-child{margin:0}
+footer{padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14.5px;color:var(--dim)}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media (max-width:980px){.swipes{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.sw{scroll-snap-align:start}.feats{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:40px;padding-block:36px 56px}.hero .phone{width:min(300px,78%)}.steps{grid-template-columns:1fr;gap:28px}.feats{grid-template-columns:1fr}.band{padding-block:56px}}
+@media (prefers-reduced-motion:no-preference){.hero .phone{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.hero .phone:hover{transform:rotate(0)}}
+</style>
+</head>
+<body>
+<div class="pad"><div class="in top"><a href="/sites/">← Things I’ve made</a><a href="https://github.com/jere-mee-as/paper">GitHub</a></div></div>
+
+<section class="pad"><div class="in hero">
+  <div>
+    <h1>Paper</h1>
+    <p class="sub">Your phone, minus the noise. A home screen of plain words on bone paper.</p>
+    <div class="cta">
+      <a class="dl" href="https://github.com/jere-mee-as/paper/releases/latest/download/paper.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Android</a>
+      <a class="gh" href="https://github.com/jere-mee-as/paper/releases/latest">All releases →</a>
+    </div>
+    <p class="meta">Free · Android 8 and up · Open this page on the phone to install</p>
+  </div>
+  <div class="phone"><img src="home.webp" alt="Paper's home screen: the time, the date, and two plain lists of app names, People and Things, with an A to Z rail on the right" width="780" height="1688"></div>
+</div></section>
+
+<section class="pad band"><div class="in">
+  <h2>Home in the middle.<br>Everything else a swipe away.</h2>
+  <p class="lede">No icons pulling at you, no badges, no feed. Each direction from Home opens one quiet page, and Back always brings you home.</p>
+  <div class="swipes">
+    <figure class="sw"><div class="phone"><img src="calendar.webp" alt="Calendar: the next seven days on frosted cards" loading="lazy" width="780" height="1688"></div><figcaption><b><span class="arrow">→</span>Swipe right</b><span>Calendar. The next 7 days.</span></figcaption></figure>
+    <figure class="sw home"><div class="phone"><img src="home.webp" alt="Home" loading="lazy" width="780" height="1688"></div><figcaption><b>Home</b><span>People and Things, plus an A–Z rail.</span></figcaption></figure>
+    <figure class="sw"><div class="phone"><img src="folders.webp" alt="Folders: Finance, Dating, Social, AI, Audio, Media, Work, Proton" loading="lazy" width="780" height="1688"></div><figcaption><b><span class="arrow">←</span>Swipe left</b><span>Folders that show what’s inside.</span></figcaption></figure>
+    <figure class="sw"><div class="phone"><img src="search.webp" alt="Search over a blurred Home" loading="lazy" width="780" height="1688"></div><figcaption><b><span class="arrow">↓</span>Swipe down</b><span>Search apps, folders and commands.</span></figcaption></figure>
+    <figure class="sw"><div class="phone"><img src="now.webp" alt="Now: what's next, what's playing, who's waiting" loading="lazy" width="780" height="1688"></div><figcaption><b><span class="arrow">↑</span>Swipe up</b><span>Now: what’s next, playing, waiting.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="pad band"><div class="in">
+  <h2>Small, and finished</h2>
+  <p class="lede">Built to feel like the phone you already know, with less of it.</p>
+  <div class="feats">
+    <div class="f"><h3>Moves like iPhone</h3><p>Everything follows your finger. Let go and it keeps your throw’s speed on real springs. Catch anything mid-flight.</p></div>
+    <div class="f"><h3>Hold for more</h3><p>Hold an app to open, move to a folder or uninstall. Hold the clock for settings.</p></div>
+    <div class="f"><h3>Reply from Now</h3><p>Messages and music land on Now. Reply, skip a track or clear a notification without opening anything.</p></div>
+    <div class="f"><h3>Two modes</h3><p>Type <code>jere mode</code> for the curated setup or <code>plain mode</code> for every app A–Z, with folders by type.</p></div>
+    <div class="f"><h3>Hidden folders</h3><p>Search <code>fun</code> for 35 small toys, or <code>themes</code> for colors, patterns, fonts and a sky that follows the sun.</p></div>
+    <div class="f"><h3>Updates itself</h3><p>Type <code>update</code> in search. Unfolded on a Fold, Calendar, Home and Folders sit side by side.</p></div>
+  </div>
+</div></section>
+
+<section class="pad band"><div class="in steps">
+  <div>
+    <h2>Install in a minute</h2>
+    <ol>
+      <li><span>On your phone, tap <b>Download for Android</b> and install it. Android will ask to allow installs from your browser.</span></li>
+      <li><span>Open Paper, hold the clock for <b>Settings</b>, and make it your <b>Home app</b>.</span></li>
+      <li><span>Under Access, allow <b>Calendar</b> and <b>Notifications</b> so Now and the calendar fill in.</span></li>
+    </ol>
+  </div>
+  <div class="note">
+    <p><b>Notifications blocked?</b> Android holds this back for apps installed outside the Play Store. Go to Settings → Apps → Paper → ⋮ → <b>Allow restricted settings</b>, then turn it on.</p>
+    <p><b>Want out?</b> Pick another home app in Android’s Settings. Nothing else on the phone changes.</p>
+  </div>
+</div></section>
+
+<footer class="pad"><span>Paper, made by Jere</span><span><a href="/sites/">More things I’ve made</a> · <a href="https://github.com/jere-mee-as/paper">Source on GitHub</a></span></footer>
+</body>
+</html>
