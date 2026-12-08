@@ -192,7 +192,7 @@ def main():
             # Email: shows and copies the address
             c.grant_permissions(["clipboard-read", "clipboard-write"], origin=base)
             pg.click("#copy", force=True); pg.wait_for_timeout(700)
-            check("jere.mee.as@pm.me" in pg.inner_text("#mailnote") and pg.evaluate("location.href").startswith(base), "Email shows the address (no mailto jump)")
+            check("jere@jere.ing" in pg.inner_text("#mailnote") and pg.evaluate("location.href").startswith(base), "Email shows the address (no mailto jump)")
             check(not wt.errors, f"interactions: no console errors {wt.errors[:2]}")
             check(not wt.offsite, f"interactions: no requests off the site {wt.offsite[:3]}")
             c.close()
@@ -234,7 +234,7 @@ def main():
             check(pg.evaluate("[...document.querySelectorAll('.dd')].every(d => !d.inert)"), "no JS: no row is inert")
             check(no_hscroll(pg), "no JS: no horizontal scroll")
             pg.screenshot(path=str(shots / f"{vp}-no-js.png"), full_page=True)
-            check(pg.get_attribute("#copy", "href") == "mailto:jere.mee.as@pm.me", "no JS: Email is a mailto link")
+            check(pg.get_attribute("#copy", "href") == "mailto:jere@jere.ing", "no JS: Email is a mailto link")
             pg.goto(base + "/#resume")
             check(pg.evaluate("getComputedStyle(document.getElementById('resume')).display") == "block"
                   and pg.evaluate("+getComputedStyle(document.querySelector('.sheet')).opacity") == 1, "no JS: #resume shows the sheet")
